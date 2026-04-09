@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализатор заказов</title>
+</head>
+
+<body>
+    <h1>Aнализатор заказов интернет-магазина</h1>
+    <script src="./data/dataset.js"></script>
+    <script src="./src/main.js"></script>
+    <script>
+        const report = createReport(data);
+
+        function printReport(report) {
+            console.clear(); // очищаем консоль от всех предыдущих выводов
+
+            console.group("SUMMARY");
+            console.table([report.summary]);
+            console.groupEnd();
+
+            console.group("PRODUCTS");
+            console.log("TOP BY QUANTITY");
+            console.table(report.products.topByQuantity);
+
+            console.log("TOP BY REVENUE");
+            console.table(report.products.topByRevenue);
+
+            console.log("UNSOLD");
+            console.table(report.products.unsold);
+
+            console.log("BY CATEGORY");
+            console.table(report.products.byCategory);
+            console.groupEnd();
+
+            console.group("ORDERS");
+            console.log("BIGGEST");
+            console.table([report.orders.biggest]);
+
+            console.log("BY STATUS");
+            console.table(report.orders.byStatus);
+
+            console.log("BY PAYMENT METHOD");
+            console.table(report.orders.byPaymentMethod);
+            console.groupEnd();
+        }
+
+        printReport(report);
+    </script>
+</body>
+
+</html>
